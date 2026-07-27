@@ -9,9 +9,10 @@ Com locale `en_US.UTF-8`, a tabela compose padrão define `dead_acute + c` como 
 ## Uso
 
 ```bash
-chmod +x fix-cedilha.sh
 ./fix-cedilha.sh
 ```
+
+O bit de execução já vem preservado no `git clone` (o repositório rastreia o arquivo como `100755`). Se você baixou o script de outra forma (ex.: download avulso/zip) e perdeu a permissão, rode antes `chmod +x fix-cedilha.sh`.
 
 Depois relogue a sessão.
 
@@ -38,5 +39,7 @@ include "%L"
 
 - `include "%L"` carrega a tabela compose padrão do sistema
 - As duas linhas seguintes sobrescrevem o comportamento para ç/Ç
+
+Se você já tiver um `~/.XCompose` com outras customizações, o script preserva o conteúdo existente: faz um backup (`~/.XCompose.bak.<timestamp>`) e apenas acrescenta as duas linhas do override no final do arquivo.
 
 Funciona em GTK, Qt e XWayland (X11 e Wayland).
